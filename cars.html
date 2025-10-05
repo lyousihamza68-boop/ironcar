@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cars — IRON CAR</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/enhanced.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main class="container pad">
+      <h1>Cars</h1>
+      <div class="filters glass" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;padding:10px;margin:12px 0 20px;">
+        <input id="q" placeholder="Search" />
+        <select id="brand"><option value="">All brands</option></select>
+        <select id="fuel"><option value="">Fuel</option><option>EV</option><option>Hybrid</option><option>Petrol</option><option>Diesel</option></select>
+        <select id="trans"><option value="">Transmission</option><option>Automatic</option><option>Manual</option></select>
+        <input id="max" type="number" min="10" placeholder="Max price" />
+        <button class="btn primary" id="apply">Apply</button>
+      </div>
+      <div id="grid" class="grid reveal-stagger reveal"></div>
+    </main>
+    <footer id="site-footer"></footer>
+    <script src="assets/js/cars.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+    <script defer>
+      document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.getElementById('grid');
+        const brandSel = document.getElementById('brand');
+        function initFilters(){
+          const brands = [...new Set((window.CARS||[]).map(c=>c.brand))].sort();
+          brandSel.innerHTML = '<option value="">All brands</option>';
+          brands.forEach(b=>{ const o=document.createElement('option'); o.value=o.textContent=b; brandSel.appendChild(o); });
+        }
+        function render(list){
+          if (!list) return;
+          grid.innerHTML='';
+          list.forEach((c, i)=>{
+            const card=document.createElement('a');
+            card.href = `car.html?id=${encodeURIComponent(c.id)}`;
+            card.className='card glass reveal in';
+            card.style.setProperty('--i', String(i));
+            card.innerHTML = `<div class='thumb'>
+                <img class='thumb-img' src='${c.thumbnail}' alt='${c.brand} ${c.name}' onerror=\"this.onerror=null;this.src='assets/logo.png'\" />
+              </div>
+              <div class='card-body'><div class='row'>
+                <h3>${c.brand} ${c.name}</h3>
+                <span class='price'>$${c.pricePerDay}/day</span></div>
+                <p class='muted'>${c.year} &bull; ${c.transmission} &bull; ${c.fuel}</p>
+              </div>`;
+            grid.appendChild(card);
+          })
+          // Ensure container is visible even if global IO didn't observe dynamically added nodes
+          grid.classList.add('in');
+        }
+        function apply(){
+          const q = document.getElementById('q').value.toLowerCase();
+          const b = (brandSel.value||'');
+          const f = document.getElementById('fuel').value;
+          const t = document.getElementById('trans').value;
+          const m = Number(document.getElementById('max').value||'0')||0;
+          const out = (window.CARS||[]).filter(c=>
+            (!q || (`${c.brand} ${c.name}`).toLowerCase().includes(q)) &&
+            (!b || c.brand===b) && (!f || c.fuel===f) && (!t || c.transmission===t) && (!m || c.pricePerDay <= m)
+          );
+          render(out);
+        }
+        document.getElementById('apply').addEventListener('click', apply);
+        function boot(){ initFilters(); render(window.CARS||[]); }
+        if (window.CARS && window.CARS.length){ boot(); }
+        else { document.addEventListener('cars:ready', boot, {once:true}); }
+      });
+    </script>
+  </body>
+  </html>

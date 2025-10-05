@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Car — IRON CAR</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/enhanced.css" />
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <main class="container pad" id="car-page"></main>
+    <footer id="site-footer"></footer>
+    <script src="assets/js/cars.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+    <script defer>
+      function renderCar(){
+        const el = document.getElementById('car-page');
+        const id = new URLSearchParams(location.search).get('id');
+        const car = (window.CARS||[]).find(c=> String(c.id)===String(id));
+        if (!car) { el.innerHTML = '<h1>Car not found</h1>'; return; }
+        document.title = `${car.brand} ${car.name} — IRON CAR`;
+        const gallery = car.gallery.map(g=>`<div class='tile'><img src='${g}' alt='${car.brand} ${car.name} gallery' onerror="this.onerror=null;this.src='assets/logo.png'" /></div>`).join('');
+        el.innerHTML = `
+          <nav class='muted small'><a href='cars.html'>Cars</a> / ${car.brand} ${car.name}</nav>
+          <div class='detail reveal reveal-stagger'>
+            <div class='images reveal-left' style='--i:0'>
+              <img class='hero-img' src='${car.thumbnail}' alt='${car.brand} ${car.name}' onerror="this.onerror=null;this.src='assets/logo.png'" />
+              <div class='tiles'>${gallery}</div>
+            </div>
+            <div class='info glass reveal-right' style='--i:1'>
+              <h1>${car.brand} ${car.name}</h1>
+              <p class='muted'>${car.year} &bull; ${car.transmission} &bull; ${car.fuel}</p>
+              <div class='row vcenter'><span class='price big'>$${car.pricePerDay}/day</span>
+                <span class='badge ${car.available?'ok':'warn'}'>${car.available?'Available':'On request'}</span></div>
+              <div class='specs'>
+                <div class='spec'><span class='muted'>Seats</span><b>${car.seats}</b></div>
+                <div class='spec'><span class='muted'>Doors</span><b>${car.doors}</b></div>
+                <div class='spec'><span class='muted'>Luggage</span><b>${car.luggage}</b></div>
+                <div class='spec'><span class='muted'>Deposit</span><b>$${car.deposit||0}</b></div>
+              </div>
+              <div class='actions'>
+                <a target='_blank' class='btn primary' href="https://wa.me/212600000000?text=${encodeURIComponent('Hi, I want to book '+car.brand+' '+car.name)}">Book via WhatsApp</a>
+                <a class='btn' href='tel:+212600000000'>Call</a>
+              </div>
+            </div>
+          </div>
+          <h2>Related cars</h2>
+          <div id='related' class='grid reveal reveal-stagger in'></div>
+        `;
+        const rel = (window.CARS||[]).filter(c=> c.brand===car.brand && c.id!==car.id).slice(0,3);
+        const grid = document.getElementById('related');
+        rel.forEach((c,i)=>{
+          const a=document.createElement('a'); a.href=`car.html?id=${encodeURIComponent(c.id)}`; a.className='card glass reveal in'; a.style.setProperty('--i', String(i));
+          a.innerHTML=`<div class='thumb'><img class='thumb-img' src='${c.thumbnail}' alt='${c.brand} ${c.name}' onerror="this.onerror=null;this.src='assets/logo.png'" /></div><div class='card-body'><div class='row'><h3>${c.brand} ${c.name}</h3><span class='price'>$${c.pricePerDay}/day</span></div><p class='muted'>${c.year} &bull; ${c.transmission} &bull; ${c.fuel}</p></div>`;
+          grid.appendChild(a);
+        })
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.CARS && window.CARS.length) renderCar();
+        else document.addEventListener('cars:ready', renderCar, {once:true});
+      });
+    </script>
+  </body>
+  </html>
+
