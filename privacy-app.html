@@ -1,20 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy (App) — IRON CAR</title>
-    <link rel="icon" href="assets/logo.png" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-    <link rel="stylesheet" href="assets/css/enhanced.css" />
-  </head>
-  <body>
-    <header id="site-header"></header>
-    <main class="container pad prose">
-      <h1>Privacy Policy (App)</h1>
-      <p>This policy covers personal data processed by our app (if applicable). We collect minimal data required to provide the service and comply with law.</p>
-    </main>
-    <footer id="site-footer"></footer>
-    <script src="assets/js/app.js" defer></script>
-  </body>
-  </html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy – IRON CAR</title>
+  <meta name="description" content="Privacy Policy for the IRON CAR Android app. No data collection, no internet permission. Users can contact us via email or WhatsApp.">
+  <style>
+    :root{
+      --bg:#0b0c10; --card:#111827; --ink:#e5e7eb; --muted:#94a3b8; --line:#1f2937;
+      --brand:#38bdf8; --brand2:#60a5fa; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444;
+      --radius:16px; --shadow:0 18px 40px rgba(0,0,0,.35);
+      --link:#60a5fa;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --link:#2563eb; }
+    }
+    *{ box-sizing:border-box }
+    html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial; }
+    .wrap{ max-width:980px; margin:40px auto; padding:0 20px; }
+    header{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap }
+    h1{ font-size:clamp(28px,4vw,40px); margin:0; letter-spacing:.3px }
+    .meta{ color:var(--muted); font-size:14px }
+    .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin:16px 0 }
+    a{ color:var(--link); text-decoration:none }
+    a:hover{ text-decoration:underline }
+    .toc{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:12px 0 6px }
+    .toc a{ display:block; background:rgba(99,102,241,.06); border:1px dashed var(--line); border-radius:12px; padding:12px 14px }
+    h2{ margin:8px 0 10px; font-size:22px }
+    p, li{ color:var(--muted) }
+    ul{ padding-left:18px }
+    .badge{ display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(34,197,94,.12); color:#16a34a; font-weight:600; margin:6px 0 }
+    .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px }
+    code{ background:rgba(148,163,184,.2); padding:2px 6px; border-radius:6px }
+    .footer{ text-align:center; color:var(--muted); font-size:14px; margin:18px 0 }
+    .lang{ display:flex; gap:8px; align-items:center }
+    .btn{ cursor:pointer; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--ink) }
+    .btn:hover{ background:rgba(148,163,184,.08) }
+    .note{ border-left:4px solid var(--brand2); padding:8px 12px; background:rgba(96,165,250,.08); border-radius:10px; }
+    /* Print */
+    @media print{
+      header .lang, .toc, .btn { display:none !important }
+      .card{ box-shadow:none; page-break-inside:avoid }
+      body{ background:white; color:black }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Privacy Policy – IRON CAR</h1>
+        <div class="meta">Effective date: <time datetime="2025-10-04">2025-10-04</time> · Last updated: <time datetime="2025-10-11">2025-10-11</time></div>
+      </div>
+      <div class="lang">
+        <button class="btn" id="btn-en" aria-pressed="true">English</button>
+        <button class="btn" id="btn-ar" aria-pressed="false">العربية</button>
+        <button class="btn" id="btn-fr" aria-pressed="false">Français</button>
+      </div>
+    </header>
+
+    <nav class="card toc" aria-label="Table of contents">
+      <a href="#who-we-are">Who We Are</a>
+      <a href="#info-we-collect">Information We Collect</a>
+      <a href="#use-of-info">How We Use Information</a>
+      <a href="#legal-bases">Legal Bases</a>
+      <a href="#third-parties">Third-Party Services</a>
+      <a href="#sharing">Sharing & Disclosure</a>
+      <a href="#retention">Data Retention</a>
+      <a href="#security">Security</a>
+      <a href="#children">Children’s Privacy</a>
+      <a href="#transfers">International Transfers</a>
+      <a href="#rights">Your Rights</a>
+      <a href="#updates">Updates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="who-we-are" class="card i18n">
+      <h2>Who We Are</h2>
+      <p><strong>IRON CAR</strong> (“we”, “us”, “our”) operates the IRON CAR Android application, which lets users browse vehicles, calculate estimated rental prices, and contact us to arrange bookings. The app is designed to work offline and does not include analytics, ads, or a backend account system.</p>
+    </section>
+
+    <section id="info-we-collect" class="card i18n">
+      <h2>Information We Collect</h2>
+      <ul>
+        <li><strong>Information you send us directly:</strong> The in-app booking form (full name, preferred dates, vehicle of interest) does not transmit or store data by itself. When you tap “Submit Booking”, the app opens your email client with a pre-filled message—<em>you</em> decide whether to send it. Tapping the WhatsApp button opens a chat; you control what you send.</li>
+        <li><strong>Offline calculations:</strong> Inputs supplied to the Price Calculator remain on your device and are not transmitted.</li>
+        <li><strong>No automatic collection:</strong> The app does not collect analytics, advertising identifiers, precise location, or background data. It does not request Internet, Location, Camera, Microphone, or Storage permissions.</li>
+      </ul>
+      <div class="note"><strong>Important:</strong> Opening email or WhatsApp hands control to those apps; their own privacy policies apply to messages you send.</div>
+    </section>
+
+    <section id="use-of-info" class="card i18n">
+      <h2>How We Use Information</h2>
+      <ul>
+        <li>Respond to rental inquiries and customer-support requests you initiate.</li>
+        <li>Coordinate reservations, quotes, and follow-up communication.</li>
+        <li>We do not use your information for advertising, profiling, or resale.</li>
+      </ul>
+    </section>
+
+    <section id="legal-bases" class="card i18n">
+      <h2>Legal Bases (where applicable)</h2>
+      <ul class="grid">
+        <li><strong>Contract / pre-contract steps:</strong> when you ask for a quote or booking.</li>
+        <li><strong>Legal obligations:</strong> accounting or record-keeping requirements.</li>
+        <li><strong>Legitimate interests:</strong> providing customer service and communications.</li>
+      </ul>
+    </section>
+
+    <section id="third-parties" class="card i18n">
+      <h2>Third-Party Services</h2>
+      <p>When you open external apps, the corresponding providers may process data under their own policies:</p>
+      <ul>
+        <li><strong>Email providers:</strong> your chosen email service processes messages you send; our mailbox receives your email.</li>
+        <li><strong>WhatsApp (Meta):</strong> chats and media you send are governed by WhatsApp’s terms.</li>
+        <li><strong>Maps/Browser (if used):</strong> opening a map link uses your maps app or browser under their policies.</li>
+      </ul>
+      <p>We do not embed third-party SDKs that track users inside the app.</p>
+    </section>
+
+    <section id="sharing" class="card i18n">
+      <h2>Sharing & Disclosure</h2>
+      <ul>
+        <li>We do not sell or rent personal information.</li>
+        <li>Information may be shared internally with staff who manage reservations.</li>
+        <li>We may disclose information if required by law, court order, or to protect our rights or users.</li>
+      </ul>
+    </section>
+
+    <section id="retention" class="card i18n">
+      <h2>Data Retention</h2>
+      <p>Communications in our WhatsApp history, email inbox, and booking records are retained only as long as needed for customer service, legal compliance, or dispute resolution. We periodically review stored correspondence and delete it when no longer required (typically within 12 months unless law requires otherwise).</p>
+    </section>
+
+    <section id="security" class="card i18n">
+      <h2>Security</h2>
+      <p>We limit access to communication accounts to authorized personnel and take reasonable steps to protect messages once received. Please avoid including sensitive documents or payment data in initial messages unless necessary for your booking.</p>
+    </section>
+
+    <section id="children" class="card i18n">
+      <h2>Children’s Privacy</h2>
+      <p>The app is intended for users aged 13 and over. We do not knowingly collect or store personal data from children under 13. If a parent or guardian believes a child has provided personal information, please contact us so we can delete it.</p>
+    </section>
+
+    <section id="transfers" class="card i18n">
+      <h2>International Data Transfers</h2>
+      <p>Our communications are handled from Morocco. If you contact us from another country, your message will be processed in Morocco and may transit through servers in other jurisdictions, depending on your email/WhatsApp provider. Where required, we apply appropriate safeguards or rely on equivalent legal bases.</p>
+    </section>
+
+    <section id="rights" class="card i18n">
+      <h2>Your Rights</h2>
+      <p>Depending on your location, you may request access, correction, deletion, or restriction of personal data you have shared. Contact us and we will respond within applicable legal timeframes.</p>
+    </section>
+
+    <section id="updates" class="card i18n">
+      <h2>Updates to This Policy</h2>
+      <p>We may revise this statement as our app or legal obligations evolve. We will update the “Effective date” above and, where changes are significant, notify you in-app or through another appropriate channel.</p>
+    </section>
+
+    <section id="contact" class="card i18n">
+      <h2>Contact Us</h2>
+      <p>
+        <strong>User-facing email:</strong> <a href="mailto:reservation@ironcar.rent">reservation@ironcar.rent</a><br />
+        <strong>User-facing phone / WhatsApp:</strong> <a href="https://wa.me/212610951815" rel="noopener">+212 610 951 815</a><br />
+        <strong>Developer support email (Google Play):</strong> <a href="mailto:support@ironcar.rent">support@ironcar.rent</a><br />
+        <strong>Developer support phone:</strong> +212 610 951 815<br />
+        <strong>Address:</strong> Angle Avenue Mohamed V & Avenue Youssef Ben Tachfine, Résidence Y, Tanger-Medina, Morocco
+      </p>
+      <div class="badge">No data collection · Offline app · No Internet permission</div>
+    </section>
+
+    <div class="footer">© 2025 IRON CAR. All rights reserved.</div>
+  </div>
+
+  <script>
+    const btnEn = document.getElementById('btn-en');
+    const btnAr = document.getElementById('btn-ar');
+    const btnFr = document.getElementById('btn-fr');
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      btnEn.setAttribute('aria-pressed', String(lang==='en'));
+      btnAr.setAttribute('aria-pressed', String(lang==='ar'));
+      btnFr.setAttribute('aria-pressed', String(lang==='fr'));
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+    btnEn.addEventListener('click', () => setLang('en'));
+    btnAr.addEventListener('click', () => setLang('ar'));
+    btnFr.addEventListener('click', () => setLang('fr'));
+
+    // Smooth-scroll for TOC
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', id);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
