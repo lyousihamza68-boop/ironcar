@@ -4,88 +4,199 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy – IRON CAR</title>
-  <meta name="description" content="IRON CAR Privacy Policy (English). Offline app, no data collection, no Internet permission. Google Play–approved.">
+  <meta name="description" content="IRON CAR Privacy Policy. Offline app, no data collection, no Internet permission. Contact via email or WhatsApp only when the user chooses to send a message.">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f9fafb;
-      color: #111;
-      max-width: 860px;
-      margin: 40px auto;
-      padding: 20px;
-      line-height: 1.6;
+    :root{
+      --bg:#0b0c10; --card:#111827; --ink:#e5e7eb; --muted:#94a3b8; --line:#1f2937;
+      --brand:#38bdf8; --brand2:#60a5fa; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444;
+      --radius:16px; --shadow:0 18px 40px rgba(0,0,0,.35); --link:#60a5fa;
+      --chip:#dcfce7; --chipText:#166534;
     }
-    h1, h2 { color: #0a0a0a; }
-    h1 { font-size: 28px; margin-bottom: 8px; }
-    .meta { color: #666; font-size: 14px; margin-bottom: 20px; }
-    .section { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #dcfce7; color: #166534; font-weight: 600; margin-top: 10px; }
-    .footer { text-align: center; font-size: 14px; color: #555; margin-top: 30px; }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --link:#2563eb; }
+    }
+    *{ box-sizing:border-box }
+    html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial }
+    .wrap{ max-width:980px; margin:40px auto; padding:0 20px }
+    header{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px }
+    h1{ font-size:clamp(28px,4vw,40px); margin:0 0 6px }
+    .meta{ color:var(--muted); font-size:14px }
+    .row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+    .btn{ cursor:pointer; padding:8px 12px; border:1px solid var(--line); border-radius:12px; background:transparent; color:var(--ink) }
+    .btn:hover{ background:rgba(148,163,184,.10) }
+    .card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; margin:16px 0 }
+    a{ color:var(--link); text-decoration:none } a:hover{ text-decoration:underline }
+    .toc{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:10px 0 2px }
+    .toc a{ display:block; background:rgba(96,165,250,.08); border:1px dashed var(--line); border-radius:12px; padding:12px 14px }
+    h2{ margin:8px 0 12px; font-size:22px }
+    p, li{ color:var(--muted) }
+    ul{ padding-left:18px }
+    .kvs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px }
+    .kvs > div{ border:1px dashed var(--line); border-radius:12px; padding:12px 14px; background:rgba(148,163,184,.06) }
+    .chip{ display:inline-block; padding:6px 10px; border-radius:999px; background:var(--chip); color:var(--chipText); font-weight:600; margin-top:6px }
+    .note{ border-left:4px solid var(--brand2); padding:8px 12px; background:rgba(96,165,250,.10); border-radius:10px; margin-top:10px }
+    .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px }
+    .footer{ text-align:center; color:var(--muted); font-size:14px; margin:24px 0 }
+    .inline-kv{ display:flex; flex-wrap:wrap; gap:16px; }
+    .inline-kv > span{ padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:rgba(148,163,184,.06) }
+    /* Print */
+    @media print{
+      .btn, .toc { display:none !important }
+      .card{ box-shadow:none; page-break-inside:avoid }
+      body{ background:white; color:black }
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy – IRON CAR</h1>
-  <div class="meta">Effective date: October 4, 2025 &nbsp;·&nbsp; Last updated: October 11, 2025</div>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Privacy Policy – IRON CAR</h1>
+        <div class="meta">
+          Effective date: <time datetime="2025-10-04">October 4, 2025</time> ·
+          Last updated: <time datetime="2025-10-11">October 11, 2025</time>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="printBtn" title="Print or save as PDF">Print / Save PDF</button>
+        <button class="btn" id="copyBtn" title="Copy link to clipboard">Copy Page Link</button>
+      </div>
+    </header>
 
-  <div class="section">
-    <h2>Overview</h2>
-    <p><strong>IRON CAR</strong> is an offline Android application for browsing car models, calculating rental estimates, and contacting us for bookings. The app works entirely offline and does not collect, store, or share any personal information.</p>
-    <div class="badge">No data collection · No Internet permission · Play-safe</div>
+    <nav class="card toc" aria-label="Table of contents">
+      <a href="#overview">Overview</a>
+      <a href="#what-we-collect">What Data We Collect</a>
+      <a href="#permissions">Permissions</a>
+      <a href="#use">How We Use Communications</a>
+      <a href="#third-parties">Third-Party Services</a>
+      <a href="#sharing">Sharing & Disclosure</a>
+      <a href="#retention">Data Retention</a>
+      <a href="#security">Security</a>
+      <a href="#children">Children’s Privacy</a>
+      <a href="#rights">Your Rights</a>
+      <a href="#updates">Updates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="overview" class="card">
+      <h2>Overview</h2>
+      <div class="kvs">
+        <div><strong>Offline app.</strong> IRON CAR works without network access and does not request the Internet permission.</div>
+        <div><strong>No data collection.</strong> No analytics, no ads SDKs, no accounts, no background tracking.</div>
+        <div><strong>User-controlled messaging.</strong> The booking form only opens your email app with a pre-filled message; you choose whether to send.</div>
+        <div><strong>External apps.</strong> Email/WhatsApp apply their own privacy policies when you use them.</div>
+      </div>
+      <div class="chip">Google Play–safe · Clear disclosure</div>
+    </section>
+
+    <section id="what-we-collect" class="card">
+      <h2>What Data We Collect</h2>
+      <p><strong>None.</strong> IRON CAR does not collect, track, or store personal information. The app contains no analytics, advertising identifiers, or background connections.</p>
+      <h3>Information you may choose to send</h3>
+      <p>When you tap <em>Submit Booking</em>, the app opens your <strong>email application</strong> with a pre-filled message (e.g., name, preferred dates, vehicle of interest). You review and send it yourself. Tapping the WhatsApp shortcut opens a chat; you decide what to send.</p>
+      <div class="note"><strong>Important:</strong> Because IRON CAR does not transmit any data by itself, these messages are not “collected by the app.” They are handled by your chosen email/WhatsApp service.</div>
+    </section>
+
+    <section id="permissions" class="card">
+      <h2>Permissions</h2>
+      <div class="inline-kv">
+        <span>Internet: <strong>Not requested</strong></span>
+        <span>Location/Camera/Microphone/Storage: <strong>Not requested</strong></span>
+      </div>
+      <p>All features run locally on your device without special permissions.</p>
+    </section>
+
+    <section id="use" class="card">
+      <h2>How We Use Communications We Receive</h2>
+      <ul>
+        <li>Respond to rental inquiries and customer-support requests.</li>
+        <li>Coordinate reservations, quotes, and follow-up communication you initiate.</li>
+        <li>We do not use your messages for advertising, profiling, or resale.</li>
+      </ul>
+    </section>
+
+    <section id="third-parties" class="card">
+      <h2>Third-Party Services</h2>
+      <p>When you open external apps, their own privacy policies apply:</p>
+      <ul>
+        <li><strong>Email providers</strong> – your email service processes your message; our mailbox receives it.</li>
+        <li><strong>WhatsApp (Meta)</strong> – chats and media you send are governed by WhatsApp’s privacy terms.</li>
+      </ul>
+      <p>IRON CAR does not embed third-party SDKs or analytics inside the app.</p>
+    </section>
+
+    <section id="sharing" class="card">
+      <h2>Sharing & Disclosure</h2>
+      <ul>
+        <li>We do not sell or rent personal information.</li>
+        <li>Information may be shared internally with staff who manage reservations.</li>
+        <li>We may disclose information if required by law, court order, or to protect our rights or users.</li>
+      </ul>
+    </section>
+
+    <section id="retention" class="card">
+      <h2>Data Retention</h2>
+      <p>Messages kept in our WhatsApp history, email inbox, and booking records are retained only as long as needed for customer service, legal compliance, or dispute resolution. We periodically review and delete old correspondence (typically within 12 months unless law requires otherwise).</p>
+    </section>
+
+    <section id="security" class="card">
+      <h2>Security</h2>
+      <p>Access to our communication accounts is restricted to authorized personnel. Please avoid sending sensitive or payment information in your first message unless necessary for your booking.</p>
+    </section>
+
+    <section id="children" class="card">
+      <h2>Children’s Privacy</h2>
+      <p>The app is intended for users aged 13 and over. We do not knowingly collect or store personal data from children under 13. If a parent or guardian believes a child has provided personal information, please contact us so we can delete it.</p>
+    </section>
+
+    <section id="rights" class="card">
+      <h2>Your Rights</h2>
+      <p>Depending on your location, you may request access, correction, deletion, or restriction of personal data you have shared with us. Contact us using the details below and we will respond within applicable legal timeframes.</p>
+    </section>
+
+    <section id="updates" class="card">
+      <h2>Updates</h2>
+      <p>We may revise this statement as our app or legal obligations evolve. We will update the “Last updated” date above and, where changes are significant, notify you in-app or through another appropriate channel.</p>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <p>
+        <strong>User-facing email:</strong> <a href="mailto:reservation@ironcar.rent">reservation@ironcar.rent</a><br />
+        <strong>User-facing phone / WhatsApp:</strong> <a href="https://wa.me/212610951815" rel="noopener">+212 610 951 815</a><br />
+        <strong>Developer support email (Google Play profile):</strong> <a href="mailto:support@ironcar.rent">support@ironcar.rent</a><br />
+        <strong>Developer support phone:</strong> +212 610 951 815<br />
+        <strong>Address:</strong> Angle Avenue Mohamed V & Avenue Youssef Ben Tachfine, Résidence Y, Tanger-Medina, Morocco
+      </p>
+    </section>
+
+    <div class="footer">© 2025 IRON CAR. All rights reserved.</div>
   </div>
 
-  <div class="section">
-    <h2>What Data We Collect</h2>
-    <p><strong>None.</strong> The IRON CAR app does not collect, track, or store any personal data. It does not include analytics, advertising SDKs, or background connections.</p>
-    <p>If you choose to contact us, the app only opens your email or WhatsApp application with a pre-filled message. You control what to send — no information is transmitted automatically.</p>
-  </div>
-
-  <div class="section">
-    <h2>Permissions</h2>
-    <p>The app does not request any permissions (including Internet, Location, Camera, or Storage). All features run locally on your device.</p>
-  </div>
-
-  <div class="section">
-    <h2>How We Use Communications We Receive</h2>
-    <p>If you send us an email or WhatsApp message, we use that information only to respond to your inquiry, provide a quote, or arrange a booking. We do not use your messages for marketing or share them with third parties.</p>
-  </div>
-
-  <div class="section">
-    <h2>Third-Party Services</h2>
-    <p>When you open external apps, their own privacy policies apply:</p>
-    <ul>
-      <li><strong>Email:</strong> your email provider processes messages you send to <a href="mailto:reservation@ironcar.rent">reservation@ironcar.rent</a>.</li>
-      <li><strong>WhatsApp:</strong> messages and media you share are processed under WhatsApp’s privacy terms (Meta Platforms).</li>
-    </ul>
-    <p>IRON CAR itself does not use any third-party SDKs or analytics tools.</p>
-  </div>
-
-  <div class="section">
-    <h2>Data Retention</h2>
-    <p>We keep only the messages you send us via email or WhatsApp. These are deleted when no longer needed for customer service, legal, or booking purposes (usually within 12 months).</p>
-  </div>
-
-  <div class="section">
-    <h2>Security</h2>
-    <p>Access to our communication accounts is restricted to authorized staff. We advise not to send sensitive or payment information in your first message.</p>
-  </div>
-
-  <div class="section">
-    <h2>Children’s Privacy</h2>
-    <p>The app is intended for users aged 13 and over. We do not knowingly collect data from children. If you believe a child has contacted us, please email us so we can delete any related data.</p>
-  </div>
-
-  <div class="section">
-    <h2>Contact Us</h2>
-    <p>
-      <strong>Email:</strong> <a href="mailto:reservation@ironcar.rent">reservation@ironcar.rent</a><br />
-      <strong>Phone / WhatsApp:</strong> <a href="https://wa.me/212610951815">+212 610 951 815</a><br />
-      <strong>Developer support email (Google Play):</strong> <a href="mailto:support@ironcar.rent">support@ironcar.rent</a><br />
-      <strong>Address:</strong> Angle Avenue Mohamed V & Avenue Youssef Ben Tachfine, Résidence Y, Tanger-Medina, Morocco
-    </p>
-  </div>
-
-  <div class="footer">© 2025 IRON CAR. All rights reserved.</div>
+  <script>
+    // Smooth-scroll for TOC links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.pushState(null, '', id);
+        }
+      });
+    });
+    // Print & copy helpers
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        const btn = document.getElementById('copyBtn');
+        const old = btn.textContent;
+        btn.textContent = 'Link copied!';
+        setTimeout(()=>btn.textContent = old, 1300);
+      } catch (_) {}
+    });
+  </script>
 </body>
 </html>
